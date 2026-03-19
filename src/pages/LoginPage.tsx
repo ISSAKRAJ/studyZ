@@ -5,7 +5,7 @@ import { useApp } from '../contexts/AppContext';
 import { Button } from '../components/ui/Button';
 
 export function LoginPage() {
-  const { login } = useApp();
+  const { login, completeAuth } = useApp();
   const navigate = useNavigate();
   const [step, setStep] = useState<'login' | 'verify'>('login');
   const [verifyTier, setVerifyTier] = useState<string | null>(null);
@@ -21,6 +21,7 @@ export function LoginPage() {
     setVerifying(true);
     setTimeout(() => {
       setVerifying(false);
+      completeAuth();
       navigate('/dashboard');
     }, 1500);
   };

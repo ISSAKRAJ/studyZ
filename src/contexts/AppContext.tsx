@@ -9,6 +9,7 @@ interface AppContextType {
   notifications: Notification[];
   transactions: ZFuelTransaction[];
   login: () => void;
+  completeAuth: () => void;
   logout: () => void;
   postDoubt: (doubt: Omit<Doubt, 'id' | 'seekerId' | 'seekerName' | 'seekerAvatar' | 'createdAt' | 'status'>) => void;
   claimDoubt: (doubtId: string) => void;
@@ -28,6 +29,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const login = useCallback(() => {
     setUser(mockCurrentUser);
+  }, []);
+
+  const completeAuth = useCallback(() => {
     setIsAuthenticated(true);
   }, []);
 
@@ -111,6 +115,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       notifications,
       transactions,
       login,
+      completeAuth,
       logout,
       postDoubt,
       claimDoubt,
